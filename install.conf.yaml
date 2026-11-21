@@ -34,6 +34,7 @@
     ~/.claude/CLAUDE.md: agents/AGENTS.md
     ~/.claude/skills/fastapi-dependency-injection: claude/skills/fastapi-dependency-injection
     ~/.claude/skills/fastapi-async-boundaries: claude/skills/fastapi-async-boundaries
+    ~/.claude/skills/guards-worth-having: claude/skills/guards-worth-having
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
