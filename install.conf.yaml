@@ -48,6 +48,3 @@
     - command: mise trust && mise install
       stdout: true
       stderr: true
-    - command: ./setups/ssh.zsh
-      stdout: true
-      stderr: true
