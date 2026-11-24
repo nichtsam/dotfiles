@@ -62,5 +62,3 @@ cask "raycast"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm"
 mas "Xcode", id: 497799835
-go "cmd/go"
-go "cmd/gofmt"

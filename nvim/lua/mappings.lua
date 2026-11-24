@@ -14,5 +14,3 @@ map("n", "<leader>lf", vim.diagnostic.open_float, { desc = "Show diagnostics und
 map("n", "<leader>fm", function()
   require("conform").format { async = true, lsp_fallback = true }
 end, { desc = "Format" })
-
--- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")k
