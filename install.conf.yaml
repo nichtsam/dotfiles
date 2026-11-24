@@ -10,8 +10,7 @@
     ~/.zshrc: zsh/zshrc
     ~/.zlogin: zsh/zlogin
 
-    ~/.gitconfig:
-    ~/.gitignore_global:
+    ~/.npmrc: npm/npmrc
 
     ~/.gnupg/:
       create: true
@@ -19,22 +18,17 @@
       glob: true
       path: gnupg/*
 
-    ~/.aerospace.toml:
-    ~/.config/nvim:
-    ~/.config/starship.toml:
-    ~/.config/wezterm/wezterm.lua:
-    ~/.config/mise/config.toml: mise/config.toml
-    ~/.config/lazygit/config.yml: lazygit.yaml
-
-    ~/.npmrc:
+    ~/.config/:
+      glob: true
+      path: config/*
 
     ~/.claude/settings.json: claude/settings.json
     ~/.claude/context-token-statusline.py: claude/context-token-statusline.py
 
     ~/.claude/CLAUDE.md: agents/AGENTS.md
-    ~/.claude/skills/fastapi-dependency-injection: claude/skills/fastapi-dependency-injection
-    ~/.claude/skills/fastapi-async-boundaries: claude/skills/fastapi-async-boundaries
-    ~/.claude/skills/guards-worth-having: claude/skills/guards-worth-having
+    ~/.claude/skills/:
+      glob: true
+      path: claude/skills/*
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
