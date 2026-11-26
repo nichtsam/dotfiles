@@ -2,6 +2,9 @@
     link:
       create: true
       relink: true
+    shell:
+      stdout: true
+      stderr: true
 
 - clean: ["~"]
 
@@ -25,13 +28,6 @@
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
-
-    - command: ./setups/homebrew.zsh
-      stdout: true
-      stderr: true
-    - command: ./setups/zsh.zsh
-      stdout: true
-      stderr: true
-    - command: mise trust && mise install
-      stdout: true
-      stderr: true
+    - ./setups/homebrew.zsh
+    - ./setups/zsh.zsh
+    - mise trust && mise install
