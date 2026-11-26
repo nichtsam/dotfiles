@@ -1,6 +1,5 @@
 tap "hashicorp/tap", trusted: true
 tap "nikitabobko/tap", trusted: true
-tap "wez/wezterm", trusted: true
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
