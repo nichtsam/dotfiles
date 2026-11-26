@@ -17,8 +17,6 @@ brew "fzf"
 brew "gh"
 # Distributed revision control system
 brew "git"
-# GNU Privacy Guard (OpenPGP)
-brew "gnupg"
 # Command-line benchmarking tool
 brew "hyperfine"
 # Lightweight and flexible command-line JSON processor
@@ -33,8 +31,6 @@ brew "mas"
 brew "mise"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
-# Pinentry for GPG on Mac
-brew "pinentry-mac"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Cross-shell prompt for astronauts

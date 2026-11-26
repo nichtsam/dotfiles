@@ -1,11 +1,14 @@
 [user]
 	name = Samuel Jensen
 	email = 44519206+nichtsam@users.noreply.github.com
+	signingkey = ~/.ssh/id_ed25519.pub
 [core]
   editor = "nvim"
   ignorecase = false
 [init]
 	defaultBranch = main
+[gpg]
+	format = ssh
 [commit]
 	gpgSign = true
 [tag]

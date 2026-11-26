@@ -8,15 +8,8 @@
 - link:
     ~/.zshenv: zsh/zshenv
     ~/.zshrc: zsh/zshrc
-    ~/.zlogin: zsh/zlogin
 
     ~/.npmrc: npm/npmrc
-
-    ~/.gnupg/:
-      create: true
-      mode: 0700
-      glob: true
-      path: gnupg/*
 
     ~/.config/:
       glob: true
