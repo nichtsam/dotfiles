@@ -22,6 +22,9 @@ alias trail='cat -n <<<${(F)path}'
 alias ftrail='cat -n <<<${(F)fpath}'
 alias bbd='brew bundle dump --force --describe'
 
+# History
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS
+
 # Handle PATH
 typeset -U path
 path=(
@@ -46,6 +49,15 @@ if exists zoxide; then
   eval "$(zoxide init --cmd cd zsh)"
 else
   echo "⚠️ Zoxide not found, smart cd not initialized"
+fi
+
+if exists fzf; then
+  export FZF_DEFAULT_OPTS='--style=full'
+  export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
+  export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
+  eval "$(fzf --zsh)"
+else
+  echo "⚠️ Fzf not found, fuzzy keybindings not initialized"
 fi
 
 # Plugins
