@@ -7,16 +7,7 @@
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "mattpocock-skills@mattpocock": true,
     "datadog@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "mattpocock": {
-      "source": {
-        "source": "github",
-        "repo": "mattpocock/skills"
-      }
-    }
   },
   "outputStyle": "Concise",
   "language": "繁體中文 Traditional Chinese (Taiwan)",

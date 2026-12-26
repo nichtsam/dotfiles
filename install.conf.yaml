@@ -25,6 +25,7 @@
     ~/.claude/skills/:
       glob: true
       path: claude/skills/*
+    ~/.claude/rules: claude/rules
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
