@@ -42,5 +42,12 @@
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
     }
+  },
+  "env": {
+    "PLAYWRIGHT_MCP_HEADLESS": "true",
+    "PLAYWRIGHT_MCP_ISOLATED": "true"
+  },
+  "permissions": {
+    "ask": ["mcp__claude-in-chrome"]
   }
 }
