@@ -36,6 +36,7 @@
     "PLAYWRIGHT_MCP_HEADLESS": "true",
     "PLAYWRIGHT_MCP_ISOLATED": "true"
   },
+  "cleanupPeriodDays": 180,
   "permissions": {
     "deny": [
       "Bash(rm -rf *)",
