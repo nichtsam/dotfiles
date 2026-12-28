@@ -24,8 +24,8 @@
     ~/.claude/CLAUDE.md: agents/AGENTS.md
     ~/.claude/skills/:
       glob: true
-      path: claude/skills/*
-    ~/.claude/rules: claude/rules
+      path: agents/skills/*
+    ~/.claude/rules: agents/rules
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]

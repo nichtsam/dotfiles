@@ -125,7 +125,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.dotfiles/claude/hooks/test-guard.py snapshot"
+            "command": "python3 ~/.dotfiles/agents/hooks/test-guard.py snapshot"
           }
         ]
       }
@@ -135,7 +135,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.dotfiles/claude/hooks/test-guard.py check"
+            "command": "python3 ~/.dotfiles/agents/hooks/test-guard.py check"
           }
         ]
       }
