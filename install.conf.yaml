@@ -6,7 +6,7 @@
       stdout: true
       stderr: true
 
-- clean: ["~"]
+- clean: ["~", "~/.claude/skills"]
 
 - link:
     ~/.zshenv: zsh/zshenv
