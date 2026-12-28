@@ -126,6 +126,10 @@
           {
             "type": "command",
             "command": "python3 ~/.dotfiles/agents/hooks/test-guard.py snapshot"
+          },
+          {
+            "type": "command",
+            "command": "~/.cargo/bin/comeon-comments hook claude"
           }
         ]
       }
@@ -136,6 +140,10 @@
           {
             "type": "command",
             "command": "python3 ~/.dotfiles/agents/hooks/test-guard.py check"
+          },
+          {
+            "type": "command",
+            "command": "~/.cargo/bin/comeon-comments hook claude --prompt-file ~/.dotfiles/agents/hooks/comeon-comments.md"
           }
         ]
       }
