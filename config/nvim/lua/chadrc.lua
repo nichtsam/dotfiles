@@ -13,6 +13,9 @@ M.mason = {
   -- MasonInstallAll derives packages from the enabled servers through a
   -- name table that has no entry for tombi.
   pkgs = { "tombi" },
+  -- A Mason rust-analyzer never runs: rustup's proxy comes first on PATH, and
+  -- without a Rust toolchain lspconfig does not start the server for want of cargo.
+  skip = { "rust-analyzer" },
 }
 
 return M
