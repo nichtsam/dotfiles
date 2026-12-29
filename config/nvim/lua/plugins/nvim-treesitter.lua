@@ -3,10 +3,11 @@ return {
   lazy = false,
   opts = {
     ensure_installed = {
-      -- defaults
       "vim",
       "vimdoc",
       "lua",
+      "luadoc",
+      "printf",
 
       -- shell
       "bash",
