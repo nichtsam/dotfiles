@@ -5,3 +5,6 @@
 [submodule "zsh/zsh-autosuggestions"]
 	path = zsh/zsh-autosuggestions
 	url = https://github.com/zsh-users/zsh-autosuggestions
+[submodule "comeon-comments"]
+	path = agents/hooks/comeon-comments
+	url = https://github.com/nichtsam/comeon-comments

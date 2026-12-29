@@ -32,3 +32,4 @@
     - ./setups/homebrew.zsh
     - ./setups/zsh.zsh
     - mise trust && mise install
+    - [mise exec -- cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
