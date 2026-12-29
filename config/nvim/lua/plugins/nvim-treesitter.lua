@@ -1,6 +1,5 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  branch = "main",
   lazy = false,
   opts = {
     ensure_installed = {
@@ -21,19 +20,9 @@ return {
       "json",
       "yaml",
 
-      -- Database
-      "sql",
-
-      -- web3
-      "solidity",
-
       -- rust
       "rust",
       "toml",
-
-      -- go
-      "go",
-      "templ",
 
       -- python
       "python",
@@ -41,6 +30,8 @@ return {
       -- markdown
       "markdown",
       "markdown_inline",
+
+      "terraform",
     },
   },
 }

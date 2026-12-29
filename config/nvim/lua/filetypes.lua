@@ -1,7 +1,6 @@
 vim.filetype.add {
   pattern = {
-    ["%.env%..+"] = "sh",
-    ["%.dev%.vars"] = "sh",
-    ["%.dev%.vars%..+"] = "sh",
+    ["%.dev%.vars"] = "env",
+    ["%.dev%.vars%..+"] = "env",
   },
 }
