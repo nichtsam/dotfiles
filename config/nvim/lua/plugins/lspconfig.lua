@@ -56,7 +56,7 @@ return {
         eslint = {},
         -- Rust
         rust_analyzer = {},
-        taplo = {},
+        tombi = {},
         -- Python
         pyright = {
           root_dir = function(bufnr, on_dir)

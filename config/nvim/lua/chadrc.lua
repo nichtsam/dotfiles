@@ -9,4 +9,10 @@ M.base46 = {
   theme = "onedark",
 }
 
+M.mason = {
+  -- MasonInstallAll derives packages from the enabled servers through a
+  -- name table that has no entry for tombi.
+  pkgs = { "tombi" },
+}
+
 return M
