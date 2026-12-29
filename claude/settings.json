@@ -2,7 +2,7 @@
   "includeCoAuthoredBy": false,
   "statusLine": {
     "type": "command",
-    "command": "python3 ~/.claude/context-token-statusline.py"
+    "command": "python3 ~/.dotfiles/claude/context-token-statusline.py"
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
