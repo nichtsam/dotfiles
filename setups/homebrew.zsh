@@ -2,7 +2,7 @@
 
 echo "\n<<< Starting Homebrew Setup >>>\n"
 
-if exists brew; then
+if (( $+commands[brew] )); then
   echo "Brew exists, skipping install"
 else
   echo "Brew doesn't exist, continuing with install"

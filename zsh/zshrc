@@ -34,25 +34,25 @@ path=(
   $path
 )
 
-if exists mise; then
+if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 else
   echo "⚠️ Mise not found, tools' runtime paths not activated"
 fi
 
-if exists starship; then
+if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 else
   echo "⚠️ Starship not found, prompt not initialized"
 fi
 
-if exists zoxide; then
+if (( $+commands[zoxide] )); then
   eval "$(zoxide init --cmd cd zsh)"
 else
   echo "⚠️ Zoxide not found, smart cd not initialized"
 fi
 
-if exists fzf; then
+if (( $+commands[fzf] )); then
   export FZF_DEFAULT_OPTS='--style=full'
   export FZF_CTRL_T_COMMAND='fd --type f --hidden --exclude .git'
   export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
@@ -66,7 +66,7 @@ source "$DOTFILES/zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # Terraform Auto Completions
 autoload -U +X bashcompinit && bashcompinit
-if exists terraform; then
+if (( $+commands[terraform] )); then
   complete -o nospace -C "$(command -v terraform)" terraform
 else
   echo "⚠️ Terraform not found, completions disabled"

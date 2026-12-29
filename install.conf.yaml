@@ -9,7 +9,6 @@
 - clean: ["~", "~/.config", "~/.claude/skills"]
 
 - link:
-    ~/.zshenv: zsh/zshenv
     ~/.zshrc: zsh/zshrc
 
     ~/.npmrc: npm/npmrc
