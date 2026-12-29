@@ -17,7 +17,6 @@
     "mode": "hold"
   },
   "theme": "dark-daltonized",
-  "voiceEnabled": true,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
