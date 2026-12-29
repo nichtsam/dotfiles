@@ -1,4 +1,3 @@
-tap "hashicorp/tap", trusted: true
 tap "nikitabobko/tap", trusted: true
 # Official Amazon AWS command-line interface
 brew "awscli"
@@ -34,8 +33,6 @@ brew "tree-sitter-cli"
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Terraform
-brew "hashicorp/tap/terraform"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
 # Replacement for Docker Desktop

@@ -4,6 +4,7 @@ rust = { version = "latest", components = "rust-analyzer" }
 python = "latest"
 uv = "latest"
 neovim = "latest"
+terraform = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
