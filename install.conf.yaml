@@ -31,5 +31,5 @@
     - [git submodule update --init --recursive, Installing submodules]
     - ./setups/homebrew.zsh
     - ./setups/zsh.zsh
-    - mise trust && mise install
+    - mise install
     - [mise exec -- cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
