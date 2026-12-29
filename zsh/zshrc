@@ -28,6 +28,7 @@ setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS
 # Handle PATH
 typeset -U path
 path=(
+  "$HOME/.cargo/bin"
   "/opt/homebrew/bin"
   "/opt/homebrew/sbin"
   $path

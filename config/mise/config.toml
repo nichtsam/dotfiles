@@ -1,6 +1,5 @@
 [tools]
 node = "lts"
-rust = { version = "latest", components = "rust-analyzer" }
 python = "latest"
 uv = "latest"
 neovim = "latest"

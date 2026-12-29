@@ -32,4 +32,5 @@
     - ./setups/homebrew.zsh
     - ./setups/zsh.zsh
     - mise install
-    - [mise exec -- cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
+    - [test -x ~/.cargo/bin/rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --component rust-analyzer, Installing rustup]
+    - [~/.cargo/bin/cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
