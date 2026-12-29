@@ -1,6 +1,8 @@
 return {
   defaults = { lazy = true },
   install = { colorscheme = { "nvchad" } },
+  -- No plugin needs luarocks; without this, :checkhealth lazy asks for Lua 5.1.
+  rocks = { enabled = false },
 
   ui = {
     icons = {
