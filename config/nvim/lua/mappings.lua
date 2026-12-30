@@ -6,8 +6,6 @@ vim.keymap.del({ "n", "t" }, "<A-h>")
 vim.keymap.del({ "n", "t" }, "<A-i>")
 vim.keymap.del({ "n", "t" }, "<A-v>")
 
--- add yours here
-
 local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
