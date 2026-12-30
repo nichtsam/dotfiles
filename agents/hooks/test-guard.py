@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Make the agent justify edits to tests that existed before the current turn.
-
-Claude Code runs this as two hooks:
-  UserPromptSubmit: `test-guard.py snapshot` records the repo state when a turn starts.
-  Stop: `test-guard.py check` blocks once if the turn changed or removed lines in test
-  files that existed at that snapshot, and asks for the evidence that the test was wrong.
-"""
-
 from __future__ import annotations
 
 import json
@@ -25,9 +17,15 @@ TEST_PATH = re.compile(
     r"|\.(test|spec)\.[cm]?[jt]sx?$"
 )
 
+SKIP_MARK = r"[.@](skip(if|If|Unless|Test)?|Skip(Now|f)?|xfail|expectedFailure|importorskip)\b"
+FOCUS_MARK = r"\b(it|test|describe)\.only\b|(?<![\w.])f(it|describe)\("
+BARE_RETURN = r"(^|[:){])\s*return;?\s*}?\s*$"
+TURNS_TESTS_OFF = re.compile("|".join([SKIP_MARK, FOCUS_MARK, BARE_RETURN]))
+
 MESSAGE = """These test files existed before this turn, so they were already approved:
 {files}
-This turn changed or removed lines in them. Overturning an approved test needs evidence.
+This turn changed or removed lines in them, or added a skip, a focus or a bare return.
+Overturning an approved test needs evidence.
 In your final reply, for each file, say what you changed and give the evidence chain that
 the test was wrong rather than the code, each piece with its source (file:line, commit,
 spec or requirement). If the test was right, revert your change and fix the code instead."""
@@ -64,11 +62,18 @@ def check(event: dict) -> int:
     diff = git(state["repo"], "diff", "--no-renames", "--numstat", "--diff-filter=MD", state["ref"])
     if not diff:
         return 0
-    flagged = []
+    flagged, added_only = [], []
     for line in diff.splitlines():
         _added, removed, path = line.split("\t", 2)
-        if removed != "0" and TEST_PATH.search(path):
-            flagged.append(path)
+        if TEST_PATH.search(path):
+            (flagged if removed != "0" else added_only).append(path)
+    if added_only:
+        patch = git(state["repo"], "diff", "-U0", state["ref"], "--", *added_only) or ""
+        for line in patch.splitlines():
+            if line.startswith("+++ b/"):
+                path = line[len("+++ b/"):]
+            elif line.startswith("+") and TURNS_TESTS_OFF.search(line[1:]) and path not in flagged:
+                flagged.append(path)
     if not flagged:
         return 0
     print(MESSAGE.format(files="\n".join(f"- {path}" for path in flagged)), file=sys.stderr)
