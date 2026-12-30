@@ -81,6 +81,8 @@
       "Bash(uv publish*)",
       "Bash(cargo publish*)",
       "Bash(docker push *)",
+      "Bash(git clean *)",
+      "Bash(git -C * clean *)",
       "Bash(gh pr merge*)",
       "Bash(gh pr comment*)",
       "Bash(gh pr review*)",
@@ -155,7 +157,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "CMD=$(jq -r '.tool_input.command'); if echo \"$CMD\" | grep -qiE '(^|;[[:space:]]*|&&[[:space:]]*|[|][|][[:space:]]*|[|][[:space:]]*)rm[[:space:]]' && echo \"$CMD\" | grep -qiE '(^|[[:space:]])-[a-zA-Z]*[rR]|--recursive' && echo \"$CMD\" | grep -qiE '(^|[[:space:]])-[a-zA-Z]*[fF]|--force'; then echo 'BLOCKED: Use trash instead of rm -rf' >&2; exit 2; fi"
+            "command": "python3 ~/.dotfiles/agents/hooks/rm-guard.py"
           }
         ]
       }
