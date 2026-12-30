@@ -16,6 +16,8 @@ alias ftrail='cat -n <<<${(F)fpath}'
 alias bbd='brew bundle dump --force --describe'
 
 # History
+HISTSIZE=100000
+SAVEHIST=100000
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS
 
 # Handle PATH
