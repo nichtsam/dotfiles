@@ -28,7 +28,8 @@
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
-    - ./setups/homebrew.zsh
+    - command: ./setups/homebrew.zsh
+      stdin: true
     - ./setups/zsh.zsh
     - mise install
     - [test -x ~/.cargo/bin/rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --component rust-analyzer, Installing rustup]
