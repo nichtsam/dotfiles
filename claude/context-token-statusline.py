@@ -2,24 +2,16 @@
 import json
 import sys
 
-try:
-    payload = json.loads(sys.stdin.read())
-    cw = payload.get('context_window', {})
-    tokens = cw.get('total_input_tokens', 0) + cw.get('total_output_tokens', 0)
-    max_tokens = cw.get('context_window_size', 200000)
-    if max_tokens == 0:
-        sys.exit(0)
-except Exception:
+cw = json.load(sys.stdin).get('context_window') or {}
+pct = cw.get('used_percentage')
+if pct is None:
     sys.exit(0)
 
-pct = tokens / max_tokens * 100
-display = f'{tokens / 1000:.1f}K'
-
-if tokens < 60000:
+if pct < 30:
     color = '\033[38;5;76m'
-elif tokens < 100000:
+elif pct < 50:
     color = '\033[38;5;226m'
-elif tokens < 140000:
+elif pct < 70:
     color = '\033[38;5;214m'
 else:
     color = '\033[38;5;196m'
@@ -27,4 +19,4 @@ else:
 gray = '\033[38;5;245m'
 reset = '\033[0m'
 
-print(f'{color}{display}{reset} {gray}({pct:.1f}%){reset}', end='')
+print(f"{color}{cw['total_input_tokens'] / 1000:.1f}K{reset} {gray}({pct:.0f}%){reset}", end='')
