@@ -6,14 +6,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # Enable Auto-Completion
 autoload -Uz compinit
-today=$(date +'%j')
-compdump_day=$(stat -f '%Sm' -t '%j' ~/.zcompdump 2>/dev/null)
-if [ "$compdump_day" != "$today" ]; then
-  rm -f ~/.zcompdump # don't know why compinit isn't updating this
-  compinit
-else
-  compinit -C
-fi
+() { (( $# )) && rm -f $1; compinit -C } ~/.zcompdump(N.mh+24)
 
 # Alias
 alias ls='lsd -lg'
