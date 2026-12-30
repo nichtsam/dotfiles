@@ -20,15 +20,6 @@ HISTSIZE=100000
 SAVEHIST=100000
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS
 
-# Handle PATH
-typeset -U path
-path=(
-  "$HOME/.cargo/bin"
-  "/opt/homebrew/bin"
-  "/opt/homebrew/sbin"
-  $path
-)
-
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 else

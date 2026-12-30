@@ -9,6 +9,7 @@
 - clean: ["~", "~/.config", "~/.claude/skills"]
 
 - link:
+    ~/.zprofile: zsh/zprofile
     ~/.zshrc: zsh/zshrc
 
     ~/.npmrc: npm/npmrc

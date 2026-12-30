@@ -1,0 +1,9 @@
+typeset -U path
+path=(
+  "$HOME/.cargo/bin"
+  "/opt/homebrew/bin"
+  "/opt/homebrew/sbin"
+  $path
+)
+
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
