@@ -11,11 +11,13 @@ HOOK = Path(__file__).resolve().parent.parent / "test-guard.py"
 TEST_FILE = "tests/test_app.py"
 SPEC_FILE = "web/app.test.ts"
 SOURCE_FILE = "app.py"
+RUST_TEST_FILE = "tests/math.rs"
 
 INITIAL = {
     TEST_FILE: "def test_add():\n    assert add(1, 2) == 3\n",
     SPEC_FILE: "it('adds', () => {\n  expect(add(1, 2)).toBe(3)\n})\n",
     SOURCE_FILE: "def add(a, b):\n    return a + b\n",
+    RUST_TEST_FILE: "#[test]\nfn adds() {\n    assert_eq!(add(1, 2), 3);\n}\n",
 }
 
 WEAKENED_TEST = "def test_add():\n    pass\n"
@@ -92,6 +94,25 @@ class TestGuardHook(unittest.TestCase):
     def test_blocks_an_added_bare_return(self):
         result = self.turn(lambda: self.write(TEST_FILE, INITIAL[TEST_FILE].replace("():\n", "():\n    return\n")))
         self.assertBlocks(result, TEST_FILE)
+
+    def test_blocks_an_added_x_prefixed_skip(self):
+        changes = {
+            "xdescribe": "xdescribe('math', () => {\n" + INITIAL[SPEC_FILE] + "})\n",
+            "xit": INITIAL[SPEC_FILE] + "xit('subtracts', () => {})\n",
+            "xtest": INITIAL[SPEC_FILE] + "xtest('subtracts', () => {})\n",
+        }
+        for name, text in changes.items():
+            with self.subTest(name):
+                self.write(SPEC_FILE, INITIAL[SPEC_FILE])
+                self.assertBlocks(self.turn(lambda: self.write(SPEC_FILE, text)), SPEC_FILE)
+
+    def test_blocks_an_added_rust_ignore(self):
+        result = self.turn(lambda: self.write(RUST_TEST_FILE, "#[ignore]\n" + INITIAL[RUST_TEST_FILE]))
+        self.assertBlocks(result, RUST_TEST_FILE)
+
+    def test_allows_an_added_test_that_calls_exit(self):
+        added = INITIAL[SPEC_FILE] + "it('exits', () => {\n  expect(() => process.exit(1)).toThrow()\n})\n"
+        self.assertAllows(self.turn(lambda: self.write(SPEC_FILE, added)))
 
     def test_allows_an_added_test(self):
         added = INITIAL[TEST_FILE] + "\n\ndef test_add_negative():\n    assert add(-1, -2) == -3\n"
