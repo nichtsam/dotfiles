@@ -65,10 +65,9 @@ def snapshot(event: dict) -> int:
 
 
 def check(event: dict) -> int:
-    if event.get("stop_hook_active"):
-        return 0
+    state_file = STATE_DIR / event["session_id"]
     try:
-        state = json.loads((STATE_DIR / event["session_id"]).read_text())
+        state = json.loads(state_file.read_text())
     except (FileNotFoundError, ValueError):
         return 0
     diff = git(state["repo"], "diff", "--no-renames", "--numstat", "--diff-filter=MD", state["ref"])
@@ -86,8 +85,13 @@ def check(event: dict) -> int:
                 path = line[len("+++ b/"):]
             elif line.startswith("+") and TURNS_TESTS_OFF.search(line[1:]) and path not in flagged:
                 flagged.append(path)
+    if "reported" in state:
+        changed = (git(state["repo"], "diff", "--no-renames", "--name-only", state["reported"]) or "").splitlines()
+        flagged = [path for path in flagged if path in changed]
     if not flagged:
         return 0
+    state["reported"] = git(state["repo"], "stash", "create") or git(state["repo"], "rev-parse", "HEAD")
+    state_file.write_text(json.dumps(state))
     print(MESSAGE.format(files="\n".join(f"- {path}" for path in flagged)), file=sys.stderr)
     return 2
 
