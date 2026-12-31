@@ -129,9 +129,25 @@ class TestGuardHook(unittest.TestCase):
         self.write(TEST_FILE, WEAKENED_TEST)
         self.assertAllows(self.turn(lambda: None))
 
-    def test_allows_a_second_stop_in_the_same_turn(self):
-        result = self.turn(lambda: self.write(TEST_FILE, WEAKENED_TEST), stop_hook_active=True)
-        self.assertAllows(result)
+    def test_allows_a_second_stop_after_reporting_the_same_change(self):
+        self.assertBlocks(self.turn(lambda: self.write(TEST_FILE, WEAKENED_TEST)), TEST_FILE)
+        self.assertAllows(self.hook("check", stop_hook_active=True))
+
+    def test_allows_reverting_a_reported_change(self):
+        self.assertBlocks(self.turn(lambda: self.write(TEST_FILE, WEAKENED_TEST)), TEST_FILE)
+        self.write(TEST_FILE, INITIAL[TEST_FILE])
+        self.assertAllows(self.hook("check", stop_hook_active=True))
+
+    def test_blocks_a_further_change_to_a_reported_test(self):
+        self.assertBlocks(self.turn(lambda: self.write(TEST_FILE, WEAKENED_TEST)), TEST_FILE)
+        self.write(TEST_FILE, "def test_add():\n    assert True\n")
+        self.assertBlocks(self.hook("check", stop_hook_active=True), TEST_FILE)
+
+    def test_blocks_a_test_change_made_after_another_hook_stopped_the_turn(self):
+        self.hook("snapshot")
+        self.assertAllows(self.hook("check"))
+        self.write(TEST_FILE, WEAKENED_TEST)
+        self.assertBlocks(self.hook("check", stop_hook_active=True), TEST_FILE)
 
     def test_removes_state_left_over_from_old_sessions(self):
         state_dir = self.root / "state"
