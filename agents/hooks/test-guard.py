@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 STATE_DIR = Path(os.environ.get("TEST_GUARD_STATE_DIR", Path.home() / ".claude" / "test-guard"))
+STALE_AFTER_SECONDS = 7 * 24 * 3600
 
 TEST_PATH = re.compile(
     r"(^|/)(tests?|__tests__|spec)/"
@@ -44,6 +47,11 @@ def git(cwd: str, *args: str) -> str | None:
 
 
 def snapshot(event: dict) -> int:
+    cutoff = time.time() - STALE_AFTER_SECONDS
+    for old in STATE_DIR.glob("*"):
+        with contextlib.suppress(FileNotFoundError):
+            if old.stat().st_mtime < cutoff:
+                old.unlink()
     state = STATE_DIR / event["session_id"]
     repo = git(event["cwd"], "rev-parse", "--show-toplevel")
     head = repo and git(repo, "rev-parse", "--verify", "--quiet", "HEAD")
