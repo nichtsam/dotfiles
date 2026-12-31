@@ -27,7 +27,12 @@
   },
   "env": {
     "PLAYWRIGHT_MCP_HEADLESS": "true",
-    "PLAYWRIGHT_MCP_ISOLATED": "true"
+    "PLAYWRIGHT_MCP_ISOLATED": "true",
+    "GIT_CONFIG_COUNT": "2",
+    "GIT_CONFIG_KEY_0": "hook.agent-fixup-guard.event",
+    "GIT_CONFIG_VALUE_0": "pre-push",
+    "GIT_CONFIG_KEY_1": "hook.agent-fixup-guard.command",
+    "GIT_CONFIG_VALUE_1": "python3 ~/.dotfiles/agents/hooks/fixup-push-guard.py"
   },
   "cleanupPeriodDays": 180,
   "permissions": {
