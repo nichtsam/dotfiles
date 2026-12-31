@@ -11,7 +11,7 @@ Sequence:
 
 Scope:
 
-- Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
+- Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate. Measure the smallest change against the redesigned end state, not the current code. A bolt-on that is smaller today, but that you would not write if the requirement had been there from the start, is not the smallest change.
 - Design for observed usage, not speculative edge cases. No speculative validators, parsers, or guards beyond what the spec demands.
 - When a reference has no novel content, delete it rather than leave a stub.
 - Simplify prompts: remove redundant instructions and excessive templates.
