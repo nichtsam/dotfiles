@@ -17,7 +17,11 @@ TEST_PATH = re.compile(
     r"|\.(test|spec)\.[cm]?[jt]sx?$"
 )
 
-SKIP_MARK = r"[.@](skip(if|If|Unless|Test)?|Skip(Now|f)?|xfail|expectedFailure|importorskip)\b"
+SKIP_MARK = (
+    r"[.@](skip(if|If|Unless|Test)?|Skip(Now|f)?|xfail|expectedFailure|importorskip)\b"
+    r"|(?<![\w.])x(it|describe|test)\("
+    r"|#\[ignore\b"
+)
 FOCUS_MARK = r"\b(it|test|describe)\.only\b|(?<![\w.])f(it|describe)\("
 BARE_RETURN = r"(^|[:){])\s*return;?\s*}?\s*$"
 TURNS_TESTS_OFF = re.compile("|".join([SKIP_MARK, FOCUS_MARK, BARE_RETURN]))
