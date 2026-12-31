@@ -1,11 +1,11 @@
+import json
 import os
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-HOOK = Path(__file__).resolve().parent.parent / "fixup-push-guard.py"
+REPO = Path(__file__).resolve().parents[3]
 
 
 class FixupPushGuardHook(unittest.TestCase):
@@ -16,15 +16,15 @@ class FixupPushGuardHook(unittest.TestCase):
         self.repo = self.root / "repo"
         self.remote = self.root / "remote.git"
         inherited = {k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG_")}
+        agent_env = json.loads((REPO / "claude" / "settings.json").read_text())["env"]
+        agent_git_config = {
+            k: v.replace("~/.dotfiles", str(REPO)) for k, v in agent_env.items() if k.startswith("GIT_CONFIG_")
+        }
         self.env = {
             **inherited,
             "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_CONFIG_COUNT": "2",
-            "GIT_CONFIG_KEY_0": "hook.agent-fixup-guard.event",
-            "GIT_CONFIG_VALUE_0": "pre-push",
-            "GIT_CONFIG_KEY_1": "hook.agent-fixup-guard.command",
-            "GIT_CONFIG_VALUE_1": f"{sys.executable} {HOOK}",
+            **agent_git_config,
             "GIT_AUTHOR_NAME": "test",
             "GIT_AUTHOR_EMAIL": "test@example.com",
             "GIT_COMMITTER_NAME": "test",
