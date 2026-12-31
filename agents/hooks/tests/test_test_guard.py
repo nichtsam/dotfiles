@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -131,6 +132,18 @@ class TestGuardHook(unittest.TestCase):
     def test_allows_a_second_stop_in_the_same_turn(self):
         result = self.turn(lambda: self.write(TEST_FILE, WEAKENED_TEST), stop_hook_active=True)
         self.assertAllows(result)
+
+    def test_removes_state_left_over_from_old_sessions(self):
+        state_dir = self.root / "state"
+        state_dir.mkdir()
+        old, recent = state_dir / "old-session", state_dir / "recent-session"
+        for path in (old, recent):
+            path.write_text("{}")
+        eight_days_ago = time.time() - 8 * 24 * 3600
+        os.utime(old, (eight_days_ago, eight_days_ago))
+        self.hook("snapshot")
+        self.assertFalse(old.exists())
+        self.assertTrue(recent.exists())
 
     def test_allows_a_turn_that_started_outside_a_repo(self):
         self.hook("snapshot")
