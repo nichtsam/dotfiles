@@ -1,4 +1,6 @@
 tap "nikitabobko/tap", trusted: true
+# Code searching, linting, rewriting
+brew "ast-grep"
 # Official Amazon AWS command-line interface
 brew "awscli"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -34,7 +36,9 @@ brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
 # AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace"
+cask "nikitabobko/tap/aerospace", trusted: true
+# Terminal-based AI coding assistant
+cask "claude-code"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Control your tools with a few keystrokes
