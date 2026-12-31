@@ -1,7 +1,6 @@
 # To gitignore something globally in all repos
 
 .DS_Store
-.wakatime-project
 
 **/.claude/settings.local.json
 
