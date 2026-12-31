@@ -7,7 +7,7 @@ alias ls='lsd -lg'
 alias tree='lsd --tree'
 alias trail='cat -n <<<${(F)path}'
 alias ftrail='cat -n <<<${(F)fpath}'
-alias bbd='brew bundle dump --force --describe'
+alias bbc='brew bundle cleanup'
 
 # History
 HISTSIZE=100000
