@@ -37,8 +37,12 @@ brew "zoxide"
 brew "zsh"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Control your tools with a few keystrokes
