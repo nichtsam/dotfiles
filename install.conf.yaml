@@ -32,6 +32,5 @@
       stdin: true
     - ./setups/zsh.zsh
     - mise install
-    - [test -x ~/.cargo/bin/rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path, Installing rustup]
-    - [~/.cargo/bin/rustup default stable && ~/.cargo/bin/rustup component add --toolchain stable rust-analyzer, Setting the stable Rust toolchain]
+    - ./setups/rust.zsh
     - [~/.cargo/bin/cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
