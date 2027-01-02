@@ -1,30 +1,5 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "python3 ~/.dotfiles/claude/context-token-statusline.py"
-  },
-  "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true,
-    "datadog@claude-plugins-official": true
-  },
-  "outputStyle": "Concise",
-  "language": "繁體中文 Traditional Chinese (Taiwan)",
-  "effortLevel": "high",
-  "voice": {
-    "enabled": true,
-    "mode": "hold"
-  },
-  "theme": "dark-daltonized",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "xhigh"
-    }
-  },
+  "cleanupPeriodDays": 180,
   "env": {
     "PLAYWRIGHT_MCP_HEADLESS": "true",
     "PLAYWRIGHT_MCP_ISOLATED": "true",
@@ -34,7 +9,10 @@
     "GIT_CONFIG_KEY_1": "hook.agent-fixup-guard.command",
     "GIT_CONFIG_VALUE_1": "python3 ~/.dotfiles/agents/hooks/fixup-push-guard.py"
   },
-  "cleanupPeriodDays": 180,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "deny": [
       "Bash(rm -rf *)",
@@ -166,5 +144,36 @@
       }
     ]
   },
-  "autoMemoryEnabled": false
+  "statusLine": {
+    "type": "command",
+    "command": "python3 ~/.dotfiles/claude/context-token-statusline.py"
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "datadog@claude-plugins-official": true,
+    "codex@openai-codex": true
+  },
+  "extraKnownMarketplaces": {
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    }
+  },
+  "outputStyle": "Concise",
+  "language": "繁體中文 Traditional Chinese (Taiwan)",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "autoMemoryEnabled": false,
+  "theme": "dark-daltonized"
 }
