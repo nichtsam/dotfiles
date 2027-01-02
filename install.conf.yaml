@@ -29,8 +29,9 @@
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
     - command: ./setups/homebrew.zsh
+      description: Installing Homebrew packages
       stdin: true
-    - ./setups/zsh.zsh
-    - mise install
-    - ./setups/rust.zsh
-    - [~/.cargo/bin/cargo install --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
+    - [./setups/zsh.zsh, Setting the login shell to Homebrew's zsh]
+    - [mise install --quiet, Installing mise tools]
+    - [./setups/rust.zsh, Setting up the stable Rust toolchain]
+    - [~/.cargo/bin/cargo install -q --locked --path agents/hooks/comeon-comments, Installing comeon-comments]
